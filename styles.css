@@ -709,6 +709,30 @@ h3 {
   margin-bottom: 14px;
 }
 
+.ebook-platform {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 34px;
+}
+
+.list-page .ebook-platform {
+  min-height: 34px;
+}
+
+.platform-logo-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.platform-logo {
+  width: auto;
+  max-width: 118px;
+  max-height: 30px;
+  object-fit: contain;
+}
+
 .book-body .button {
   margin-top: auto;
   width: 100%;

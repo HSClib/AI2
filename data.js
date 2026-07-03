@@ -28,6 +28,11 @@ window.AI_RESOURCE_DATA = {
     }
   ],
   books: [
+    { type: "ebook", platform: "HyRead 電子書", title: "Gemini 3 x NotebookLM領軍", image: "AIbook31.jpg", url: "https://hsc-ebook-hyread-com-tw.hsc.idm.oclc.org/bookDetail.jsp?id=482625" },
+    { type: "ebook", platform: "HyRead 電子書", title: "使用Spring AI打造企業RAG知識庫", image: "AIbook32.jpg", url: "https://hsc-ebook-hyread-com-tw.hsc.idm.oclc.org/bookDetail.jsp?id=483413" },
+    { type: "ebook", platform: "HyRead 電子書", title: "超實用AI技能工具箱", image: "AIbook33.jpg", url: "https://hsc-ebook-hyread-com-tw.hsc.idm.oclc.org/bookDetail.jsp?id=448946" },
+    { type: "ebook", platform: "HyRead 電子書", title: "AI思維:原子習慣", image: "AIbook29.jpg", url: "https://hsc-ebook-hyread-com-tw.hsc.idm.oclc.org/bookDetail.jsp?id=483412" },
+    { type: "ebook", platform: "HyRead 電子書", title: "1小時學會ChatGPT", image: "AIbook30.jpg", url: "https://hsc-ebook-hyread-com-tw.hsc.idm.oclc.org/bookDetail.jsp?id=475467" },
     { type: "paper", title: "AI 2.0 時代的新商業思維", author: "張榮貴", publisher: "天下雜誌", code: "A091548", image: "AIbook1.jpg", url: "http://163.25.34.60:8080/toread/opac/search?q=A091548&max=&view=CONTENT&level=all&material_type=all&location=0" },
     { type: "paper", title: "AIGC 大型語言模型：個人應用到企業實戰立刻上手！", author: "王嘉濤、胡旭陽 等", publisher: "深智數位", code: "A092183", image: "AIbook2.jpg", url: "http://163.25.34.60:8080/toread/opac/search?q=A092183&max=0&view=CONTENT&level=all&material_type=all&location=0" },
     { type: "paper", title: "AIGC 新紀元：洞察 ChatGPT 與 AI 產業革命", author: "劉通、陳夢曦", publisher: "中國經濟出版社", code: "A092176", image: "AIbook3.jpg", url: "http://163.25.34.60:8080/toread/opac/search?q=A092176&max=0&view=CONTENT&level=all&material_type=all&location=0" },
@@ -48,18 +53,23 @@ window.AI_RESOURCE_DATA = {
     { type: "paper", title: "ChatGPT 4 實戰應用：讓 AI 成為你的超級助手！", author: "張成龍", publisher: "碁峰資訊", code: "A091849", image: "AIbook18.jpg", url: "http://163.25.34.60:8080/toread/opac/search?q=A091849&max=0&view=CONTENT&level=all&material_type=all&location=0" },
     { type: "paper", title: "ChatGPT 全新功能：開創 AI 無限可能", author: "洪錦魁", publisher: "深智數位", code: "A092185", image: "AIbook19.jpg", url: "http://163.25.34.60:8080/toread/opac/search?q=A092185&max=0&view=CONTENT&level=all&material_type=all&location=0" },
     { type: "paper", title: "ChatGPT 對課程和教學帶來的挑戰與契機", author: "黃旭鈞 等", publisher: "心理出版社", code: "A091498", image: "AIbook20.jpg", url: "http://163.25.34.60:8080/toread/opac/search?q=A091498&max=0&view=CONTENT&level=all&material_type=all&location=0" },
-    { type: "ebook", title: "快速搞懂AI人工智慧：我能運算你、取代你、終結你", image: "book1.jpg", url: "https://reading.udn.com/udnlib/hsc/B/229303" },
-    { type: "ebook", title: "AI人工智慧最新浪潮：停不下來的列車", image: "book2.jpg", url: "https://reading.udn.com/udnlib/hsc/B/238006" },
-    { type: "ebook", title: "AI生成影音創作：超好用的文案、圖像、影片實戰技", image: "book3.jpg", url: "https://reading.udn.com/udnlib/hsc/B/236111" },
-    { type: "ebook", title: "AI時代的提問力：Prompt Literacy", image: "book4.jpg", url: "https://reading.udn.com/udnlib/hsc/B/245235" },
-    { type: "ebook", title: "職場人的生成式AI工作法：哈佛商業評論 35 堂課", image: "book5.jpg", url: "https://reading.udn.com/udnlib/hsc/B/245872" },
-    { type: "ebook", title: "用AI打造素人影響力：商業定位與AI應用實戰課", image: "book6.jpg", url: "https://reading.udn.com/udnlib/hsc/B/242631" },
-    { type: "ebook", title: "超實用AI技能工具箱：提升職場、教育與生活的技巧", image: "book7.jpg", url: "https://reading.udn.com/udnlib/hsc/B/240508" },
-    { type: "ebook", title: "輝達之道：黃仁勳打造晶片帝國，引領AI浪潮的秘密", image: "book8.jpg", url: "https://reading.udn.com/udnlib/hsc/B/236166" },
-    { type: "ebook", title: "AI霸主：OpenAI、DeepMind與科技巨頭的競賽", image: "book9.jpg", url: "https://reading.udn.com/udnlib/hsc/B/235758" },
-    { type: "ebook", title: "ChatGPT網路行銷：利用爆紅AI工具，創造精準商機", image: "book10.jpg", url: "https://reading.udn.com/udnlib/hsc/B/239860" }
+    { type: "ebook", platform: "UDN 電子書", title: "快速搞懂AI人工智慧：我能運算你、取代你、終結你", image: "book1.jpg", url: "https://reading.udn.com/udnlib/hsc/B/229303" },
+    { type: "ebook", platform: "UDN 電子書", title: "AI人工智慧最新浪潮：停不下來的列車", image: "book2.jpg", url: "https://reading.udn.com/udnlib/hsc/B/238006" },
+    { type: "ebook", platform: "UDN 電子書", title: "AI生成影音創作：超好用的文案、圖像、影片實戰技", image: "book3.jpg", url: "https://reading.udn.com/udnlib/hsc/B/236111" },
+    { type: "ebook", platform: "UDN 電子書", title: "AI時代的提問力：Prompt Literacy", image: "book4.jpg", url: "https://reading.udn.com/udnlib/hsc/B/245235" },
+    { type: "ebook", platform: "UDN 電子書", title: "職場人的生成式AI工作法：哈佛商業評論 35 堂課", image: "book5.jpg", url: "https://reading.udn.com/udnlib/hsc/B/245872" },
+    { type: "ebook", platform: "UDN 電子書", title: "用AI打造素人影響力：商業定位與AI應用實戰課", image: "book6.jpg", url: "https://reading.udn.com/udnlib/hsc/B/242631" },
+    { type: "ebook", platform: "UDN 電子書", title: "超實用AI技能工具箱：提升職場、教育與生活的技巧", image: "book7.jpg", url: "https://reading.udn.com/udnlib/hsc/B/240508" },
+    { type: "ebook", platform: "UDN 電子書", title: "輝達之道：黃仁勳打造晶片帝國，引領AI浪潮的秘密", image: "book8.jpg", url: "https://reading.udn.com/udnlib/hsc/B/236166" },
+    { type: "ebook", platform: "UDN 電子書", title: "AI霸主：OpenAI、DeepMind與科技巨頭的競賽", image: "book9.jpg", url: "https://reading.udn.com/udnlib/hsc/B/235758" },
+    { type: "ebook", platform: "UDN 電子書", title: "ChatGPT網路行銷：利用爆紅AI工具，創造精準商機", image: "book10.jpg", url: "https://reading.udn.com/udnlib/hsc/B/239860" }
   ],
   videos: [
+    { id: "rT4IsvDo-Ag", title: "新增影片 8", channel: "YouTube" },
+    { id: "wO7Xi6ogaWI", title: "新增影片 9", channel: "YouTube" },
+    { id: "hu32LuezqVA", title: "新增影片 10", channel: "YouTube" },
+    { id: "41eyUBTDn3U", title: "新增影片 11", channel: "YouTube" },
+    { id: "3Dfp8PdPw5o", title: "新增影片 7", channel: "YouTube" },
     { id: "UGdG4WpluJ8", title: "十三分鐘略懂 AI 技術：機器學習、深度學習是什麼？", channel: "jasonmel" },
     { id: "LF9sd-2jCoY", title: "90分鐘深度！一口氣看懂人工智慧和神經網路", channel: "漫士沉思录" },
     { id: "4n8jswc2pAI", title: "Google Gemini 全系列教學！21 個超強 AI 應用", channel: "大有牧森 Austin Chou" },
@@ -78,8 +88,7 @@ window.AI_RESOURCE_DATA = {
     { id: "5zunrr5fV3s", title: "Gemini in Chrome 全攻略｜解鎖 12 招玩法", channel: "T客邦影新聞" },
     { id: "W5ymBPi53Tw", title: "新增影片 4", channel: "YouTube" },
     { id: "KuA6AeomZB8", title: "新增影片 5", channel: "YouTube" },
-    { id: "c_F5Y8Di2hw", title: "新增影片 6", channel: "YouTube" },
-    { id: "3Dfp8PdPw5o", title: "長輩都要會的AI應用，用ChatGPT+ Gemini 讓生活更方便片", channel: "大有牧森 Austin Chou" }
+    { id: "c_F5Y8Di2hw", title: "新增影片 6", channel: "YouTube" }
   ],
   courses: [
     { title: "Taiwan MOOCs", tag: "教育部", text: "國內大學開放式課程平台，可搜尋人工智慧、資訊素養與通識課程。", url: "https://moocs.moe.edu.tw/" },

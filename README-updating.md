@@ -18,14 +18,16 @@
 ## 新增電子書
 
 1. 放入電子書封面，例如 `book11.jpg`。
-2. 在 `books` 陣列裡複製一筆 `type: "ebook"` 的資料。
-3. 修改 `title`、`image`、`url`。
+2. 在 `books` 陣列最前面複製一筆 `type: "ebook"` 的資料。新書放最前面，首頁才會優先顯示。
+3. 修改 `platform`、`title`、`image`、`url`。
 
 範例：
 
 ```js
-{ type: "ebook", title: "電子書名", image: "book11.jpg", url: "電子書連結" }
+{ type: "ebook", platform: "UDN 電子書", title: "電子書名", image: "book11.jpg", url: "電子書連結" }
 ```
+
+如果是 HyRead 電子書，`platform` 請填 `HyRead 電子書`。
 
 ## 新增影片
 
@@ -35,7 +37,7 @@ YouTube 影片網址通常長這樣：
 https://www.youtube.com/watch?v=UGdG4WpluJ8
 ```
 
-其中 `UGdG4WpluJ8` 就是影片 ID。到 `data.js` 的 `videos` 陣列新增：
+其中 `UGdG4WpluJ8` 就是影片 ID。到 `data.js` 的 `videos` 陣列最前面新增，首頁才會優先顯示新影片：
 
 ```js
 { id: "影片ID", title: "影片標題", channel: "頻道名稱" }

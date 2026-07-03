@@ -29,6 +29,25 @@ function bookTypeLabel(type) {
   return type === "ebook" ? "電子書" : "實體館藏";
 }
 
+function platformLogo(platform = "") {
+  if (platform.includes("HyRead")) return "hyreadlogo.png";
+  if (platform.includes("UDN")) return "udnlogo.png";
+  return "";
+}
+
+function bookMeta(book) {
+  if (book.code) {
+    return `條碼：${book.code}`;
+  }
+  if (book.type === "ebook") {
+    const logo = platformLogo(book.platform);
+    return logo
+      ? `<span class="platform-logo-wrap"><img src="${logo}" alt="${book.platform}" class="platform-logo"></span>`
+      : (book.platform || "電子書");
+  }
+  return "";
+}
+
 function renderBooks(filter = "all") {
   if (!byId("bookGrid")) return;
   const allBooks = filter === "all" ? data.books : data.books.filter((book) => book.type === filter);
@@ -41,7 +60,7 @@ function renderBooks(filter = "all") {
       <div class="book-body">
         <span class="book-type">${bookTypeLabel(book.type)}</span>
         <h3>${book.title}</h3>
-        <p class="book-meta">${book.author ? `作者：${book.author}<br>` : ""}${book.publisher ? `出版社：${book.publisher}<br>` : ""}${book.code ? `條碼：${book.code}` : "UDN 電子書"}</p>
+        <div class="book-meta ${book.type === "ebook" ? "ebook-platform" : ""}">${book.author ? `作者：${book.author}<br>` : ""}${book.publisher ? `出版社：${book.publisher}<br>` : ""}${bookMeta(book)}</div>
         <a class="button small" href="${book.url}" ${externalAttrs}>開啟連結</a>
       </div>
     </article>
