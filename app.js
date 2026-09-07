@@ -4,6 +4,10 @@ const byId = (id) => document.getElementById(id);
 const externalAttrs = 'target="_blank" rel="noreferrer"';
 const page = document.body.dataset.page || "home";
 const isHome = page === "home";
+const booksPerPage = 30;
+const videosPerPage = 30;
+let currentBookPage = 1;
+let currentVideoPage = 1;
 
 function renderBasics() {
   if (byId("basicsGrid")) {
@@ -48,10 +52,14 @@ function bookMeta(book) {
   return "";
 }
 
-function renderBooks(filter = "all") {
+function renderBooks(filter = "all", requestedPage = 1) {
   if (!byId("bookGrid")) return;
   const allBooks = filter === "all" ? data.books : data.books.filter((book) => book.type === filter);
-  const books = isHome ? allBooks.slice(0, 5) : allBooks;
+  const totalPages = Math.max(1, Math.ceil(allBooks.length / booksPerPage));
+  currentBookPage = Math.min(Math.max(1, requestedPage), totalPages);
+  const books = isHome
+    ? allBooks.slice(0, 5)
+    : allBooks.slice((currentBookPage - 1) * booksPerPage, currentBookPage * booksPerPage);
   byId("bookGrid").innerHTML = books.map((book) => `
     <article class="book-card">
       <a class="book-cover" href="${book.url}" ${externalAttrs}>
@@ -65,20 +73,45 @@ function renderBooks(filter = "all") {
       </div>
     </article>
   `).join("");
+
+  const pagination = byId("bookPagination");
+  if (pagination) {
+    pagination.hidden = isHome || totalPages <= 1;
+    pagination.innerHTML = totalPages <= 1 ? "" : Array.from({ length: totalPages }, (_, index) => {
+      const pageNumber = index + 1;
+      return `<button class="page-button${pageNumber === currentBookPage ? " active" : ""}" type="button" data-book-page="${pageNumber}"${pageNumber === currentBookPage ? ' aria-current="page"' : ""}>${pageNumber}</button>`;
+    }).join("");
+  }
 }
 
-function renderVideos() {
+function renderVideos(requestedPage = 1) {
   if (!byId("videoGrid")) return;
-  const videos = isHome ? data.videos.slice(0, 5) : data.videos;
+  const totalPages = Math.max(1, Math.ceil(data.videos.length / videosPerPage));
+  currentVideoPage = Math.min(Math.max(1, requestedPage), totalPages);
+  const videos = isHome
+    ? data.videos.slice(0, 5)
+    : data.videos.slice((currentVideoPage - 1) * videosPerPage, currentVideoPage * videosPerPage);
   byId("videoGrid").innerHTML = videos.map((video) => `
     <article class="video-card">
       <a class="video-thumb" href="https://www.youtube.com/watch?v=${video.id}" ${externalAttrs} aria-label="播放 ${video.title}">
         <img src="https://i.ytimg.com/vi/${video.id}/hq720.jpg" alt="${video.title}">
         <span class="play-mark">▶</span>
       </a>
-      ${isHome ? `<div class="video-body"><h3>${video.title}</h3><p class="video-channel">頻道：${video.channel}</p></div>` : ""}
+      <div class="video-body">
+        <h3>${video.title}</h3>
+        <p class="video-channel">頻道：${video.channel}</p>
+      </div>
     </article>
   `).join("");
+
+  const pagination = byId("videoPagination");
+  if (pagination) {
+    pagination.hidden = isHome || totalPages <= 1;
+    pagination.innerHTML = totalPages <= 1 ? "" : Array.from({ length: totalPages }, (_, index) => {
+      const pageNumber = index + 1;
+      return `<button class="page-button${pageNumber === currentVideoPage ? " active" : ""}" type="button" data-video-page="${pageNumber}"${pageNumber === currentVideoPage ? ' aria-current="page"' : ""}>${pageNumber}</button>`;
+    }).join("");
+  }
 }
 
 function favicon(domain) {
@@ -113,8 +146,19 @@ function bindControls() {
     button.addEventListener("click", () => {
       document.querySelectorAll("[data-book-filter]").forEach((item) => item.classList.remove("active"));
       button.classList.add("active");
-      renderBooks(button.dataset.bookFilter);
+      renderBooks(button.dataset.bookFilter, 1);
     });
+  });
+
+  byId("bookPagination")?.addEventListener("click", (event) => {
+    const pageButton = event.target.closest("[data-book-page]");
+    const activeFilter = document.querySelector("[data-book-filter].active")?.dataset.bookFilter || "all";
+    if (pageButton) renderBooks(activeFilter, Number(pageButton.dataset.bookPage));
+  });
+
+  byId("videoPagination")?.addEventListener("click", (event) => {
+    const pageButton = event.target.closest("[data-video-page]");
+    if (pageButton) renderVideos(Number(pageButton.dataset.videoPage));
   });
 
   const menuButton = document.querySelector(".menu-toggle");
