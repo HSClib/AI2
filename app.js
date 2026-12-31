@@ -91,18 +91,34 @@ function renderVideos(requestedPage = 1) {
   const videos = isHome
     ? data.videos.slice(0, 5)
     : data.videos.slice((currentVideoPage - 1) * videosPerPage, currentVideoPage * videosPerPage);
-  byId("videoGrid").innerHTML = videos.map((video) => `
-    <article class="video-card">
-      <a class="video-thumb" href="https://www.youtube.com/watch?v=${video.id}" ${externalAttrs} aria-label="播放 ${video.title}">
-        <img src="https://i.ytimg.com/vi/${video.id}/hq720.jpg" alt="${video.title}">
-        <span class="play-mark">▶</span>
-      </a>
-      <div class="video-body">
-        <h3>${video.title}</h3>
-        <p class="video-channel">頻道：${video.channel}</p>
+  const grid = byId("videoGrid");
+  grid.replaceChildren(...videos.map((video) => {
+    const card = document.createElement("article");
+    card.className = "video-card";
+    const link = document.createElement("a");
+    link.className = "video-link";
+    link.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id);
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.innerHTML = `
+      <div class="video-thumb">
+        <img loading="lazy" decoding="async" alt="">
+        <span class="play-mark" aria-hidden="true">▶</span>
       </div>
-    </article>
-  `).join("");
+      <div class="video-body"><h3></h3><p class="video-channel"></p></div>`;
+    link.querySelector("img").src = "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/hqdefault.jpg";
+    link.querySelector("h3").textContent = video.title;
+    link.querySelector(".video-channel").textContent = video.channel;
+    card.append(link);
+    return card;
+  }));
+  const range = byId("videoRange");
+  if (range) {
+    const first = (currentVideoPage - 1) * videosPerPage + 1;
+    const last = first + videos.length - 1;
+    const positions = first === last ? first : `${first}–${last}`;
+    range.textContent = videos.length ? `共 ${data.videos.length} 部・顯示第 ${positions} 部` : "共 0 部";
+  }
 
   const pagination = byId("videoPagination");
   if (pagination) {

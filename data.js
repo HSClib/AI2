@@ -107,6 +107,18 @@ window.AI_RESOURCE_DATA = {
     { type: "ebook", platform: "UDN 電子書", title: "ChatGPT網路行銷：利用爆紅AI工具，創造精準商機", image: "book10.jpg", url: "https://reading.udn.com/udnlib/hsc/B/239860" }
   ],
   videos: [
+    { id: "8JHEw0o1eyw", title: "Muse AI 完整教學：榨乾 300 億免費算力，10 個工作和生活的超強用法！", channel: "漢克蔡 | Ai 集" },
+    { id: "HN6tiNIg5iQ", title: "給我 35 分鐘，我給你 1 萬小時 Gemini 的精通實力", channel: "腦哥 Chill塊鏈" },
+    { id: "hpnsGbbGdXs", title: "從入門到精通的 Muse 教學！避開隱私地雷加上進階實戰技巧，讓你安心把 Muse 用到極致！", channel: "PAPAYA 電腦教室" },
+    { id: "ZEoOZkkn944", title: "全网最全！50分钟全面掌握 AI 时代 GitHub～【附完整文档】", channel: "秋芝2046" },
+    { id: "HnElLzWLKyU", title: "ChatGPT 更新太快跟不上？2026 年底 7 大新功能，20 分鐘保姆級教學一次補齊", channel: "可波 AI 白話" },
+    { id: "OprfVCgv7iU", title: "GPT-6.3 完全體！20 分鐘帶你玩透桌面版 Codex", channel: "令狐AI複利實驗室" },
+    { id: "sQ1oQFNlCAU", title: "【AI教學】Antigravity 完整攻略：給我15分鐘，讓你完全搞懂 Google Antigravity", channel: "科技兔" },
+    { id: "U1R88tWt1k8", title: "Antigravity 新手教學｜Gemini 4 內建新功能，2 個實戰看完直接上手", channel: "丹妮tech" },
+    { id: "krerVy1odQc", title: "第一次用 Gemini 4？7 個功能看完直接上手", channel: "丹妮tech" },
+    { id: "i3sLTcgQe7c", title: "赚钱的AI短剧，都做对了什么？", channel: "秋芝2046" },
+    { id: "RANcz05xai0", title: "給我 40 分鐘，我給你 1 萬小時 ChatGPT 的精通實力", channel: "腦哥 Chill塊鏈" },
+    { id: "MpiAqsEgWDo", title: "Muse終於在台灣推出了！AI Agent能幫你賺錢、殺價、砍帳單？股價大漲背後的秘密｜哈佛姐夢遊矽谷", channel: "哈佛姐夢遊矽谷 AliceInSiliconWonderland" },
     { id: "ZHeVALW87X4", title: "ChatGPT Work 太好用！免費版也能用，34 分鐘 8 步完整入門帶你學會", channel: "可波 AI 白話" },
     { id: "m6U_TGf9Z_M", title: "全网最全，50分钟全面掌握新版Codex～【附完整文档】", channel: "三颗门牙X" },
     { id: "a2HV7g83jsM", title: "Claude AI 新手完全攻略：從零基礎到開外掛，一次全學會", channel: "腦哥 Chill塊鏈" },
